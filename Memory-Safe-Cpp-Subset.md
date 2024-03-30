@@ -178,7 +178,22 @@ For Values, no inner pointers are allowed.
 
 For Owners, don't analyze.
 
-For Aggregates, BAN for the moment.
+For Aggregates, `this` as an implicit inout parameter. but pset won't change unless specified by annotation.
+
+```cpp
+struct Aggr
+{
+    int* x;
+    string_view y;
+
+    void Update(int* a, string_view b);  // by default, nothing changes
+
+    [[clang::annotate("lifetime_post", "this->x", "a")]]
+    [[clang::annotate("lifetime_post", "this->y", "b")]]
+    void Update2(int* a, string_view b);
+};
+```
+
 
 For Pointers, annotations are required to state: `add`/`erase`/`reset` pset members.
 
